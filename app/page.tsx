@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 
 const fortunes = [
@@ -38,12 +38,12 @@ function Alpaca({ shaking = false }: { shaking?: boolean }) {
 }
 
 function drawWeightedScore(): number {
-  // 5点:30%、4点:25%、3点:20%、2点:15%、1点:10%
+  // 5点:40%、4点:35%、3点:10%、2点:10%、1点:5%
   const roll = Math.random() * 100;
-  if (roll < 30) return 5;
-  if (roll < 55) return 4;
-  if (roll < 75) return 3;
-  if (roll < 90) return 2;
+  if (roll < 40) return 5;
+  if (roll < 75) return 4;
+  if (roll < 85) return 3;
+  if (roll < 95) return 2;
   return 1;
 }
 
@@ -68,7 +68,6 @@ export default function Home() {
     }, 1700);
   };
 
-  const scoreLabel = useMemo(() => result ? `${result.total} / 30点` : "", [result]);
 
   return (
     <main className="page-shell">
@@ -109,22 +108,37 @@ export default function Home() {
           )}
           {phase === "result" && result && (
             <div className="result-content" aria-live="polite">
-              {/* <div className="result-kicker">YOUR TODAY'S FORTUNE</div> */}
-
+              <div className="result-confetti" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
               <div className="result-kicker">YOUR TODAY&apos;S FORTUNE</div>
-              <div className={`fortune-title ${result.fortune.color}`}>{result.fortune.name}</div>
-              <div className="total-score">{scoreLabel}</div>
+              <div className="fortune-heading">ふわりが占った今日の運勢</div>
+              <div className={`fortune-seal ${result.fortune.color}`}>
+                <span className="seal-top">TENNIS</span>
+                <div className="fortune-title">{result.fortune.name}</div>
+                <span className="seal-bottom">LUCKY DAY!</span>
+              </div>
+              <div className="total-panel">
+                <span className="total-caption">あなたのテニス運スコア</span>
+                <div className="total-score">{result.total}<small> / 30点</small></div>
+                <div className="total-meter" role="img" aria-label={`30点中${result.total}点`}>
+                  <span style={{ width: `${(result.total / 30) * 100}%` }} />
+                </div>
+                <span className="total-note">今日の運気を6つのプレーでチェック！</span>
+              </div>
               <p className="fortune-message">{result.fortune.message}</p>
+              <div className="score-heading"><span>🎾</span> 6つのテニス運 <span>🎾</span></div>
               <div className="score-grid">
                 {categories.map((category, index) => (
                   <div className="score-item" key={category.key}>
                     <span className="score-icon">{category.icon}</span>
                     <span className="score-name">{category.key}</span>
                     <strong>{result.scores[index]}<small> / 5</small></strong>
+                    <span className="score-stars" aria-label={`${result.scores[index]}点`}>
+                      {"★".repeat(result.scores[index])}<span>{"★".repeat(5 - result.scores[index])}</span>
+                    </span>
                   </div>
                 ))}
               </div>
-              <div className="result-tip">ふわりからのメッセージ：コートでも、いつもの笑顔を忘れずに！</div>
+              <div className="result-tip"><span className="tip-icon">💌</span><span><b>ふわりからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
               <button className="draw-button again-button" onClick={startDraw}>もう一度引く <span>↻</span></button>
             </div>
           )}
