@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap');
+
+:root {
+  --ink: #51445d;
+  --pink: #f49db6;
+  --purple: #9c83c9;
+  --yellow: #ffd66e;
+  --mint: #a7d9c8;
+  --paper: #fffdf8;
+}
+
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: "M PLUS Rounded 1c", "Kosugi Maru", sans-serif;
+  background: #fff4f7;
+}
+button { font: inherit; }
+.page-shell {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 10% 18%, rgba(255,214,110,.28), transparent 18rem),
+    radial-gradient(circle at 90% 38%, rgba(167,217,200,.35), transparent 20rem),
+    linear-gradient(145deg, #fff6f7 0%, #f8f2ff 52%, #f0fbf7 100%);
+}
+.site-header {
+  width: min(1100px, calc(100% - 40px));
+  margin: 0 auto;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.brand-mark { font-weight: 800; color: #8b70b8; letter-spacing: .08em; font-size: 1.1rem; }
+.header-note { font-size: .7rem; letter-spacing: .16em; color: #a493ad; font-weight: 700; }
+.hero {
+  width: min(760px, calc(100% - 32px));
+  margin: 25px auto 65px;
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+.eyebrow {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid #f4e6ee; border-radius: 999px;
+  padding: 8px 16px; color: #a17db5; font-size: .68rem; letter-spacing: .12em; font-weight: 800;
+  box-shadow: 0 6px 18px rgba(112,83,128,.06);
+}
+h1 { margin: 20px 0 8px; font-size: clamp(2.4rem, 7vw, 4.5rem); line-height: 1.2; letter-spacing: .04em; font-weight: 800; }
+h1 span { color: #e987a8; text-shadow: 3px 4px 0 #ffe0e9; }
+.lead { color: #887b91; font-size: .98rem; margin: 12px 0 0; }
+.mascot-stage {
+  position: relative; width: 260px; margin: 12px auto 4px;
+  display: flex; flex-direction: column; align-items: center;
+}
+.alpaca { width: 220px; height: 330px; object-fit: contain; filter: drop-shadow(0 10px 8px rgba(117,88,130,.12)); }
+.alpaca-shake { animation: shake .18s infinite alternate ease-in-out; }
+.stage-shaking .sparkle { animation: twinkle .3s infinite alternate; }
+.mascot-caption { margin-top: -3px; font-size: .76rem; font-weight: 700; color: #a184ae; }
+.sparkle { position: absolute; color: #f1bd48; font-size: 2rem; }
+.sparkle-a { left: 0; top: 62px; }
+.sparkle-b { right: 0; top: 100px; color: #e995b2; }
+.draw-card {
+  background: rgba(255,255,255,.88); border: 1px solid #f0e5f0;
+  border-radius: 28px; padding: 30px 28px; margin: 22px auto 0;
+  box-shadow: 0 18px 55px rgba(113,87,132,.12);
+  backdrop-filter: blur(10px);
+}
+.draw-icon { font-size: 2.2rem; }
+.draw-card h2 { margin: 8px 0; font-size: 1.25rem; }
+.draw-card p { color: #94879b; font-size: .86rem; margin: 8px 0 20px; }
+.draw-button {
+  border: 0; border-radius: 999px; padding: 15px 34px; min-width: 220px;
+  color: #fff; background: linear-gradient(100deg, #ee91ad, #a68bd2);
+  font-weight: 800; font-size: 1rem; cursor: pointer;
+  box-shadow: 0 7px 0 #d5b4d7, 0 12px 24px rgba(177,126,174,.24);
+  transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+}
+.draw-button:hover { transform: translateY(-3px); filter: brightness(1.04); box-shadow: 0 10px 0 #d5b4d7, 0 16px 25px rgba(177,126,174,.25); }
+.draw-button:active { transform: translateY(3px); box-shadow: 0 3px 0 #d5b4d7; }
+.draw-button span { margin-left: 8px; }
+.shaking-message { padding: 34px 0 25px; }
+.loading-stars { color: #e6b84e; letter-spacing: .6em; animation: twinkle .4s infinite alternate; }
+.result-content { animation: reveal .55s cubic-bezier(.2,.8,.2,1) both; }
+.result-kicker { color: #aa91b4; font-size: .66rem; letter-spacing: .2em; font-weight: 800; }
+.fortune-title { font-size: clamp(3.2rem, 12vw, 5.2rem); font-weight: 800; line-height: 1.25; margin: 5px 0; text-shadow: 3px 4px 0 rgba(0,0,0,.06); }
+.fortune-best, .fortune-good { color: #e7a72e; }
+.fortune-mid { color: #e88ca9; }
+.fortune-small { color: #8d83c5; }
+.fortune-low { color: #7f9aaf; }
+.fortune-bad { color: #8a8290; }
+.total-score { display: inline-block; border-radius: 999px; background: #fff3d7; color: #a47b32; padding: 6px 17px; font-weight: 800; font-size: .95rem; }
+.fortune-message { max-width: 480px; margin: 16px auto 20px !important; color: #76687d !important; line-height: 1.8; }
+.score-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 20px 0; }
+.score-item { display: grid; grid-template-columns: auto 1fr; align-items: center; text-align: left; gap: 2px 7px; background: #fbf8ff; border: 1px solid #f0eaf7; border-radius: 14px; padding: 11px 12px; }
+.score-icon { grid-row: span 2; font-size: 1.25rem; }
+.score-name { color: #8f8198; font-size: .72rem; font-weight: 700; }
+.score-item strong { color: #77619a; font-size: 1.1rem; line-height: 1.2; }
+.score-item small { font-size: .65rem; color: #b3a8bb; }
+.result-tip { background: #f0faf5; border-radius: 12px; color: #6c9a85; padding: 12px; font-size: .8rem; font-weight: 700; margin: 15px 0 22px; }
+.again-button { min-width: 190px; }
+.footer { width: min(1100px, calc(100% - 40px)); margin: 0 auto; padding: 18px 0 30px; display: flex; justify-content: space-between; gap: 12px; color: #aa9bb0; font-size: .7rem; }
+.bubble { position: absolute; border-radius: 50%; opacity: .55; pointer-events: none; }
+.bubble-one { width: 170px; height: 170px; background: #f8dce8; top: 35%; left: -95px; }
+.bubble-two { width: 210px; height: 210px; background: #d9eee7; right: -125px; top: 12%; }
+@keyframes shake { from { transform: rotate(-9deg) translateX(-5px); } to { transform: rotate(9deg) translateX(5px); } }
+@keyframes twinkle { from { transform: scale(.85) rotate(-8deg); opacity: .55; } to { transform: scale(1.15) rotate(8deg); opacity: 1; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(15px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (max-width: 560px) {
+  .site-header { height: 62px; }
+  .hero { margin-top: 20px; }
+  .draw-card { padding: 25px 15px; border-radius: 22px; }
+  .score-grid { gap: 7px; }
+  .score-item { padding: 9px 7px; gap: 2px 4px; }
+  .score-icon { font-size: 1rem; }
+  .score-name { font-size: .65rem; }
+  .score-item strong { font-size: 1rem; }
+  .footer { flex-direction: column; align-items: center; text-align: center; }
+}
