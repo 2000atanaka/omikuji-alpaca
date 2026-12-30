@@ -74,20 +74,20 @@ export default function Home() {
       <div className="bubble bubble-one" />
       <div className="bubble bubble-two" />
       <header className="site-header">
-        <span className="brand-mark">テニス運勢</span>
+        <span className="brand-mark">アルパカ占い</span>
         <span className="header-note">ALPACA FORTUNE · 2027</span>
       </header>
 
       <section className="hero">
         <div className="eyebrow"><span>🐑</span> 2027 YEAR OF THE SHEEP <span>✨</span></div>
         <h1>テニス運勢<br /><span>おみくじ</span></h1>
-        <p className="lead">アルパカと一緒に、今日のテニス運勢を占ってみよう！</p>
+        <p className="lead">テニス好きのアルパカと一緒に、今日のテニス運勢を占ってみよう！</p>
 
         <div className={`mascot-stage ${phase === "shaking" ? "stage-shaking" : ""}`}>
           <div className="sparkle sparkle-a">✦</div>
           <div className="sparkle sparkle-b">✧</div>
           <Alpaca shaking={phase === "shaking"} />
-          <div className="mascot-caption">アルパカの「ふわり」</div>
+          <div className="mascot-caption">アルパカの「モフ」</div>
         </div>
 
         <div className="draw-card">
@@ -102,7 +102,7 @@ export default function Home() {
           {phase === "shaking" && (
             <div className="shaking-message" aria-live="polite">
               <div className="loading-stars">✦ ✧ ✦</div>
-              <h2>ふりふり…ぽんっ！</h2>
+              <h2>もふもふ…ぽんっ！</h2>
               <p>アルパカが運勢を占っています</p>
             </div>
           )}
@@ -110,7 +110,7 @@ export default function Home() {
             <div className="result-content" aria-live="polite">
               <div className="result-confetti" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
               <div className="result-kicker">YOUR TODAY&apos;S FORTUNE</div>
-              <div className="fortune-heading">ふわりが占った今日の運勢</div>
+              <div className="fortune-heading">モフが占った今日の運勢</div>
               <div className={`fortune-seal ${result.fortune.color}`}>
                 <span className="seal-top">TENNIS</span>
                 <div className="fortune-title">{result.fortune.name}</div>
@@ -138,7 +138,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <div className="result-tip"><span className="tip-icon">💌</span><span><b>ふわりからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
+              <div className="result-tip"><span className="tip-icon">💌</span><span><b>モフからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
               <button className="draw-button again-button" onClick={startDraw}>もう一度引く <span>↻</span></button>
             </div>
           )}
@@ -147,7 +147,7 @@ export default function Home() {
 
       <footer className="footer">
         <span>テニス運勢おみくじ</span>
-        <span>今日もあなたに、ふわっと幸運を。 ☁️</span>
+        <span>今日もあなたに、もふっと幸運を。 ☁️</span>
       </footer>
     </main>
   );
