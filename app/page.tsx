@@ -44,6 +44,55 @@ function Alpaca({ phase, fortuneName }: { phase: "idle" | "shaking" | "result"; 
   return <Image className={`alpaca alpaca-${phase}`} src={image} alt={alt} width={330} height={350} priority />;
 }
 
+
+function RadarChart({ scores }: { scores: number[] }) {
+  const cx = 220;
+  const cy = 178;
+  const radius = 112;
+  const angles = categories.map((_, index) => (-90 + index * 60) * Math.PI / 180);
+  const point = (index: number, value: number, extra = 0) => ({
+    x: cx + (radius * value / 5 + extra) * Math.cos(angles[index]),
+    y: cy + (radius * value / 5 + extra) * Math.sin(angles[index]),
+  });
+  const polygon = scores.map((score, index) => { const p = point(index, score); return `${p.x},${p.y}`; }).join(" ");
+  const labels = categories.map((category, index) => {
+    const p = point(index, 5, 43);
+    const anchor = p.x < cx - 18 ? "end" : p.x > cx + 18 ? "start" : "middle";
+    return { ...p, anchor, category };
+  });
+
+  return (
+    <div className="radar-wrap">
+      <svg className="radar-chart" viewBox="0 0 440 370" role="img" aria-label={`6項目のレーダーチャート。${categories.map((c, i) => `${c.key}${scores[i]}点`).join("、")}`}>
+        {[1, 2, 3, 4, 5].map((level) => {
+          const points = angles.map((angle) => `${cx + radius * level / 5 * Math.cos(angle)},${cy + radius * level / 5 * Math.sin(angle)}`).join(" ");
+          return <polygon key={level} points={points} className="radar-grid" />;
+        })}
+        {angles.map((angle, index) => <line key={index} x1={cx} y1={cy} x2={cx + radius * Math.cos(angle)} y2={cy + radius * Math.sin(angle)} className="radar-axis" />)}
+        <polygon points={polygon} className="radar-area" />
+        {scores.map((score, index) => { const p = point(index, score); return <g key={categories[index].key}><circle cx={p.x} cy={p.y} r="5" className="radar-dot" /><text x={p.x} y={p.y - 11} className="radar-value" textAnchor="middle">{score}</text></g>; })}
+        {/* {labels.map((label) => (
+          <text key={label.category.key} x={label.x} y={label.y} textAnchor={label.anchor} className="radar-label">
+            {label.category.key === "ドロップショット運" ? <><tspan x={label.x} dy="-6">ドロップ</tspan><tspan x={label.x} dy="14">ショット運</tspan></> : label.category.key}
+          </text>
+        ))} */}
+        {labels.map((label) => (
+        <text key={label.category.key} x={label.x} y={label.y} textAnchor={label.anchor as "start" | "middle" | "end"} className="radar-label">
+        {label.category.key === "ドロップショット運" ? (
+          <>
+        <tspan x={label.x} dy="-6">ドロップ</tspan>
+        <tspan x={label.x} dy="14">ショット運</tspan>
+          </>
+        ) : (
+          label.category.key
+          )}</text>
+        ))}
+      </svg>
+      <div className="radar-caption"><span className="radar-caption-mark" /> 今日の運勢スコア <span>外側ほど高評価（5点）</span></div>
+    </div>
+  );
+}
+
 function drawWeightedScore(): number {
   // 5点:40%、4点:35%、3点:10%、2点:10%、1点:5%
   const roll = Math.random() * 100;
@@ -142,19 +191,8 @@ export default function Home() {
               </div>
               <p className="fortune-message">{result.fortune.message}</p>
               <div className="score-heading"><span>🎾</span> 6つのテニス運 <span>🎾</span></div>
-              <div className="score-grid">
-                {categories.map((category, index) => (
-                  <div className="score-item" key={category.key}>
-                    <span className="score-icon">{category.icon}</span>
-                    <span className="score-name">{category.key}</span>
-                    <strong>{result.scores[index]}<small> / 5</small></strong>
-                    <span className="score-stars" aria-label={`${result.scores[index]}点`}>
-                      {"★".repeat(result.scores[index])}<span>{"★".repeat(5 - result.scores[index])}</span>
-                    </span>
-                  </div>
-                ))}
-              </div>
-              <div className="result-tip"><span className="tip-icon">💌</span><span><b>もふからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
+              <RadarChart scores={result.scores} />
+              <div className="result-tip"><span className="tip-icon">💌</span><span><b>ふわりからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
               <button className="draw-button again-button" onClick={startDraw}>もう一度引く <span>↻</span></button>
             </div>
           )}

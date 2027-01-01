@@ -191,3 +191,22 @@ h1 span { color: #e987a8; text-shadow: 3px 4px 0 #ffe0e9; }
 @media (prefers-reduced-motion: reduce) {
   .alpaca-idle, .alpaca-shaking, .alpaca-result, .speech-shaking { animation: none !important; }
 }
+
+
+/* Six-axis tennis fortune radar chart */
+.radar-wrap { width: 100%; max-width: 500px; margin: 8px auto 22px; padding: 5px 0 2px; }
+.radar-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.radar-grid { fill: none; stroke: #ded5e8; stroke-width: 1; }
+.radar-axis { stroke: #ded5e8; stroke-width: 1; }
+.radar-area { fill: rgba(56, 163, 210, .27); stroke: #168fc2; stroke-width: 3; stroke-linejoin: round; }
+.radar-dot { fill: #168fc2; stroke: #fff; stroke-width: 2; }
+.radar-value { fill: #fff; stroke: #168fc2; stroke-width: 3px; paint-order: stroke; font-size: 12px; font-weight: 800; }
+.radar-label { fill: #786b83; font-size: 12px; font-weight: 800; }
+.radar-caption { display: flex; align-items: center; justify-content: center; gap: 7px; color: #8f8198; font-size: .72rem; font-weight: 700; margin-top: -2px; }
+.radar-caption span:last-child { color: #aaa0ad; font-size: .65rem; font-weight: 500; }
+.radar-caption-mark { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #168fc2; }
+@media (max-width: 560px) {
+  .radar-wrap { margin-top: 4px; margin-bottom: 17px; }
+  .radar-label { font-size: 11px; }
+  .radar-caption { flex-wrap: wrap; font-size: .68rem; }
+}
