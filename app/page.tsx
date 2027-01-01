@@ -88,7 +88,7 @@ export default function Home() {
       <section className="hero">
         <div className="eyebrow"><span>🐑</span> 2027 YEAR OF THE SHEEP <span>✨</span></div>
         <h1>テニス運勢<br /><span>おみくじ</span></h1>
-        <p className="lead">アルパカと一緒に、今日のテニス運勢を占ってみよう！</p>
+        <p className="lead">ひつじを意識したアルパカと一緒に、今日のテニス運勢を占ってみよう！</p>
 
         <div className={`mascot-stage ${phase === "shaking" ? "stage-shaking" : ""}`}>
           <div className="sparkle sparkle-a">✦</div>
@@ -103,7 +103,7 @@ export default function Home() {
                 ? "だいじょうぶ！一球ずついこうね。"
                 : "いい感じ！自分のペースでいこう♪")}
           </div>
-          <div className="mascot-caption">アルパカの「ふわり」</div>
+          <div className="mascot-caption">アルパカの「もふ」</div>
         </div>
 
         <div className="draw-card">
@@ -126,7 +126,7 @@ export default function Home() {
             <div className="result-content" aria-live="polite">
               <div className="result-confetti" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
               <div className="result-kicker">YOUR TODAY&apos;S FORTUNE</div>
-              <div className="fortune-heading">ふわりが占った今日の運勢</div>
+              <div className="fortune-heading">もふが占った今日の運勢</div>
               <div className={`fortune-seal ${result.fortune.color}`}>
                 <span className="seal-top">TENNIS</span>
                 <div className="fortune-title">{result.fortune.name}</div>
@@ -154,7 +154,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <div className="result-tip"><span className="tip-icon">💌</span><span><b>ふわりからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
+              <div className="result-tip"><span className="tip-icon">💌</span><span><b>もふからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
               <button className="draw-button again-button" onClick={startDraw}>もう一度引く <span>↻</span></button>
             </div>
           )}
@@ -163,7 +163,7 @@ export default function Home() {
 
       <footer className="footer">
         <span>テニス運勢おみくじ</span>
-        <span>今日もあなたに、ふわっと幸運を。 ☁️</span>
+        <span>今日もあなたに、もふっと幸運を。 ☁️</span>
       </footer>
     </main>
   );
