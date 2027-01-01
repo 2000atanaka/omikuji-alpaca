@@ -168,3 +168,26 @@ h1 span { color: #e987a8; text-shadow: 3px 4px 0 #ffe0e9; }
   .score-item { grid-template-columns: auto 1fr auto; }
   .score-stars { font-size: .62rem; }
 }
+
+/* Fuwari reaction states */
+.mascot-stage { min-height: 365px; justify-content: flex-end; }
+.alpaca { width: 235px; height: 300px; object-fit: contain; filter: drop-shadow(0 10px 8px rgba(117,88,130,.12)); }
+.alpaca-idle { animation: fuwari-float 2.8s ease-in-out infinite; }
+.alpaca-shaking { animation: fuwari-shake .16s ease-in-out infinite alternate; }
+.alpaca-result { animation: fuwari-arrive .55s cubic-bezier(.2,.8,.2,1) both; }
+.mascot-speech {
+  position: relative; z-index: 2; max-width: 280px; margin: -8px auto 2px; padding: 9px 16px;
+  border: 2px solid #f2dce9; border-radius: 18px; background: #fff; color: #8a719b;
+  box-shadow: 0 5px 16px rgba(113,87,132,.10); font-size: .78rem; font-weight: 800;
+}
+.mascot-speech::after { content: ""; position: absolute; left: 50%; bottom: -8px; width: 13px; height: 13px; background: #fff; border-right: 2px solid #f2dce9; border-bottom: 2px solid #f2dce9; transform: translateX(-50%) rotate(45deg); }
+.speech-shaking { border-color: #f5d88d; color: #b88737; animation: speech-bounce .35s ease-in-out infinite alternate; }
+.speech-result { border-color: #cce9dc; color: #628f78; }
+.stage-shaking .sparkle { animation: twinkle .25s infinite alternate; }
+@keyframes fuwari-float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-9px) rotate(1deg); } }
+@keyframes fuwari-shake { from { transform: rotate(-5deg) translateX(-7px); } to { transform: rotate(5deg) translateX(7px); } }
+@keyframes fuwari-arrive { 0% { opacity: .65; transform: translateY(18px) scale(.9); } 65% { transform: translateY(-8px) scale(1.04); } 100% { opacity: 1; transform: translateY(0) scale(1); } }
+@keyframes speech-bounce { from { transform: rotate(-1deg) translateY(0); } to { transform: rotate(1deg) translateY(-3px); } }
+@media (prefers-reduced-motion: reduce) {
+  .alpaca-idle, .alpaca-shaking, .alpaca-result, .speech-shaking { animation: none !important; }
+}

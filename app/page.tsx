@@ -24,17 +24,24 @@ const categories = [
 
 type Result = { scores: number[]; total: number; fortune: typeof fortunes[number] };
 
-function Alpaca({ shaking = false }: { shaking?: boolean }) {
-  return (
-    <Image
-      className={`alpaca ${shaking ? "alpaca-shake" : ""}`}
-      src="/alpaca-mascot.png"
-      alt="テニスウェアを着た、ふわふわのアルパカ"
-      width={300}
-      height={450}
-      priority
-    />
-  );
+function Alpaca({ phase, fortuneName }: { phase: "idle" | "shaking" | "result"; fortuneName?: string }) {
+  const isBest = fortuneName === "大吉" || fortuneName === "吉";
+  const isBad = fortuneName === "凶" || fortuneName === "大凶";
+  const image = phase === "shaking"
+    ? "/alpaca-shaking.png"
+    : phase === "result" && isBest
+      ? "/alpaca-happy.png"
+      : phase === "result" && isBad
+        ? "/alpaca-encourage.png"
+        : "/alpaca-welcome.png";
+  const alt = phase === "shaking"
+    ? "おみくじ箱を元気いっぱいに振るふわり"
+    : phase === "result" && isBest
+      ? "大喜びで飛び跳ねるふわり"
+      : phase === "result" && isBad
+        ? "テニスボールを抱えて励ましてくれるふわり"
+        : "笑顔で手を振ってお出迎えするふわり";
+  return <Image className={`alpaca alpaca-${phase}`} src={image} alt={alt} width={330} height={350} priority />;
 }
 
 function drawWeightedScore(): number {
@@ -74,20 +81,29 @@ export default function Home() {
       <div className="bubble bubble-one" />
       <div className="bubble bubble-two" />
       <header className="site-header">
-        <span className="brand-mark">アルパカ占い</span>
+        <span className="brand-mark">テニス運勢</span>
         <span className="header-note">ALPACA FORTUNE · 2027</span>
       </header>
 
       <section className="hero">
         <div className="eyebrow"><span>🐑</span> 2027 YEAR OF THE SHEEP <span>✨</span></div>
         <h1>テニス運勢<br /><span>おみくじ</span></h1>
-        <p className="lead">テニス好きのアルパカと一緒に、今日のテニス運勢を占ってみよう！</p>
+        <p className="lead">アルパカと一緒に、今日のテニス運勢を占ってみよう！</p>
 
         <div className={`mascot-stage ${phase === "shaking" ? "stage-shaking" : ""}`}>
           <div className="sparkle sparkle-a">✦</div>
           <div className="sparkle sparkle-b">✧</div>
-          <Alpaca shaking={phase === "shaking"} />
-          <div className="mascot-caption">アルパカの「モフ」</div>
+          <Alpaca phase={phase} fortuneName={result?.fortune.name} />
+          <div className={`mascot-speech speech-${phase}`} aria-live="polite">
+            {phase === "idle" && "今日もいっしょに楽しもう！"}
+            {phase === "shaking" && "いい運勢が出ますように…！"}
+            {phase === "result" && result && (result.fortune.name === "大吉" || result.fortune.name === "吉"
+              ? "やったー！今日は絶好調だよ！"
+              : result.fortune.name === "凶" || result.fortune.name === "大凶"
+                ? "だいじょうぶ！一球ずついこうね。"
+                : "いい感じ！自分のペースでいこう♪")}
+          </div>
+          <div className="mascot-caption">アルパカの「ふわり」</div>
         </div>
 
         <div className="draw-card">
@@ -102,7 +118,7 @@ export default function Home() {
           {phase === "shaking" && (
             <div className="shaking-message" aria-live="polite">
               <div className="loading-stars">✦ ✧ ✦</div>
-              <h2>もふもふ…ぽんっ！</h2>
+              <h2>ふりふり…ぽんっ！</h2>
               <p>アルパカが運勢を占っています</p>
             </div>
           )}
@@ -110,7 +126,7 @@ export default function Home() {
             <div className="result-content" aria-live="polite">
               <div className="result-confetti" aria-hidden="true"><span>✦</span><span>✧</span><span>✦</span></div>
               <div className="result-kicker">YOUR TODAY&apos;S FORTUNE</div>
-              <div className="fortune-heading">モフが占った今日の運勢</div>
+              <div className="fortune-heading">ふわりが占った今日の運勢</div>
               <div className={`fortune-seal ${result.fortune.color}`}>
                 <span className="seal-top">TENNIS</span>
                 <div className="fortune-title">{result.fortune.name}</div>
@@ -138,7 +154,7 @@ export default function Home() {
                   </div>
                 ))}
               </div>
-              <div className="result-tip"><span className="tip-icon">💌</span><span><b>モフからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
+              <div className="result-tip"><span className="tip-icon">💌</span><span><b>ふわりからのメッセージ</b><br />コートでも、いつもの笑顔を忘れずに！</span></div>
               <button className="draw-button again-button" onClick={startDraw}>もう一度引く <span>↻</span></button>
             </div>
           )}
@@ -147,7 +163,7 @@ export default function Home() {
 
       <footer className="footer">
         <span>テニス運勢おみくじ</span>
-        <span>今日もあなたに、もふっと幸運を。 ☁️</span>
+        <span>今日もあなたに、ふわっと幸運を。 ☁️</span>
       </footer>
     </main>
   );
